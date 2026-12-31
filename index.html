@@ -8,7 +8,7 @@
 <title>Art Deco · Style Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Anton&family=Oswald:wght@300;400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    STYLE STUDY — shell (shared) + theme tokens
@@ -40,7 +40,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--ink);
@@ -49,7 +49,7 @@ body {
   font-size: 20px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ---------- persistent top pill ---------- */
@@ -343,6 +343,236 @@ body {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ============================================================
+   THEME 2 — SOVIET CONSTRUCTIVISM
+   Red wedge, black disc, paper field. Left-aligned, diagonal.
+   ============================================================ */
+[data-theme="soviet"] {
+  --ink: #e8e0cc;
+  --ink-2: #f1ead9;
+  --ivory: #14120f;
+  --ivory-2: #1a1714;
+  --ivory-dim: rgba(20, 18, 15, .6);
+  --gold: #bf1f25;
+  --gold-2: #14120f;
+  --gold-deep: #14120f;
+  --line: rgba(20, 18, 15, .85);
+  --paper: #f3ecda;
+  --paper-ink: #14120f;
+  --red: #bf1f25;
+  --font-display: "Anton", "Oswald", Impact, sans-serif;
+  --font-label: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Oswald", "Arial Narrow", sans-serif;
+}
+
+/* ---------- picker ---------- */
+[data-theme="soviet"] .picker {
+  background: var(--ink);
+  padding: 0;
+  padding-top: env(safe-area-inset-top);
+  padding-inline: calc(max(0px, (100% - var(--page-max)) / 2) + 20px);
+  justify-content: flex-start;
+  border-bottom: 3px solid var(--ivory);
+}
+[data-theme="soviet"] .picker-frame { background: none; padding: 0; clip-path: none; }
+[data-theme="soviet"] .picker-track { background: none; padding: 0; gap: 0; clip-path: none; }
+[data-theme="soviet"] .picker-track button {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .17em;
+  padding: 12px 15px;
+  color: var(--ivory);
+  border-right: 1px solid rgba(20, 18, 15, .22);
+}
+[data-theme="soviet"] .picker-track button[aria-pressed="true"] { background: var(--red); color: #f6efdd; clip-path: none; }
+[data-theme="soviet"] .picker-track button:disabled { color: rgba(20, 18, 15, .42); }
+[data-theme="soviet"] .picker-track button:disabled:hover { color: rgba(20, 18, 15, .42); }
+
+/* ---------- hero ---------- */
+[data-theme="soviet"] .hero {
+  text-align: left;
+  padding: clamp(26px, 4.5vw, 54px) 0 clamp(64px, 8vw, 112px);
+}
+[data-theme="soviet"] .crown { display: none; }
+[data-theme="soviet"] .sunburst { display: none; }
+[data-theme="soviet"] .hero::before,
+[data-theme="soviet"] .hero::after { content: ""; position: absolute; pointer-events: none; }
+[data-theme="soviet"] .hero::before {
+  z-index: -1;
+  right: clamp(-70px, -3vw, -10px);
+  top: 22px;
+  width: clamp(160px, 23vw, 290px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ivory);
+}
+[data-theme="soviet"] .hero::after {
+  z-index: -2;
+  left: -6vw;
+  bottom: -2vw;
+  width: min(1260px, 94vw);
+  height: clamp(110px, 13.5vw, 168px);
+  background: var(--red);
+  clip-path: polygon(0 100%, 0 52%, 100% 0);
+  transform: rotate(-4deg);
+}
+[data-theme="soviet"] .eyebrow {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 7px 13px 5px;
+  background: var(--red);
+  color: #f6efdd;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .24em;
+  transform: rotate(-1.4deg);
+}
+[data-theme="soviet"] .title {
+  position: relative;
+  z-index: 1;
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: .88;
+  font-size: clamp(2.5rem, 8.4vw, 6.3rem);
+  color: var(--ivory);
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  padding-left: 0;
+  transform: rotate(-5deg);
+  transform-origin: left center;
+}
+[data-theme="soviet"] .rule {
+  position: absolute;
+  left: -6vw;
+  bottom: clamp(10px, 1.6vw, 22px);
+  width: min(560px, 46vw);
+  max-width: none;
+  margin: 0;
+  gap: 0;
+  justify-content: flex-start;
+  animation: none;
+}
+[data-theme="soviet"] .rule::before {
+  content: "";
+  flex: 1;
+  height: 12px;
+  background: var(--ivory);
+  transform: rotate(-4deg);
+}
+[data-theme="soviet"] .rule::after,
+[data-theme="soviet"] .rule i { display: none; }
+
+/* ---------- description ---------- */
+[data-theme="soviet"] .desc {
+  max-width: 600px;
+  margin: clamp(40px, 6vw, 74px) 0 0;
+  text-align: left;
+}
+[data-theme="soviet"] .desc h2 {
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .22em;
+  color: var(--ivory);
+}
+[data-theme="soviet"] .num {
+  background: var(--ivory);
+  color: var(--ink);
+  border: 0;
+  padding: 3px 7px 2px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+[data-theme="soviet"] .desc p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(18px, 1.9vw, 22px);
+  line-height: 1.5;
+  letter-spacing: .004em;
+  color: var(--ivory-2);
+}
+
+/* ---------- prompt card ---------- */
+[data-theme="soviet"] .prompt-card {
+  max-width: 840px;
+  margin: clamp(40px, 7vw, 76px) 0 0 auto;
+  padding: 0 clamp(22px, 4.2vw, 46px) clamp(24px, 3.6vw, 38px);
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 3px solid var(--ivory);
+  outline: 0;
+  outline-offset: 0;
+  box-shadow: 12px 12px 0 var(--red);
+}
+[data-theme="soviet"] .prompt-card::before,
+[data-theme="soviet"] .prompt-card::after { display: none; }
+[data-theme="soviet"] .prompt-card h2 {
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0 calc(-1 * clamp(22px, 4.2vw, 46px)) 24px;
+  padding: 14px clamp(22px, 4.2vw, 46px) 12px;
+  background: var(--red);
+  color: #f6efdd;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .22em;
+}
+[data-theme="soviet"] .prompt-card .num {
+  background: transparent;
+  color: #f6efdd;
+  border: 1px solid rgba(246, 239, 221, .7);
+}
+[data-theme="soviet"] .prompt-text { color: #1c1813; }
+[data-theme="soviet"] .copy {
+  margin-top: 22px;
+  background: var(--ivory);
+  border: 2px solid var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+[data-theme="soviet"] .copy:hover,
+[data-theme="soviet"] .copy[data-done="true"] { background: var(--red); border-color: var(--red); color: #f6efdd; }
+
+/* ---------- colophon ---------- */
+[data-theme="soviet"] .colophon { color: rgba(20, 18, 15, .55); text-align: left; }
+[data-theme="soviet"] .colophon a { border-bottom-color: rgba(20, 18, 15, .3); }
+
+/* ---------- motion: snap, not glide ---------- */
+[data-theme="soviet"] .hero.anim .title { animation: snap-in .42s steps(4, end) both; }
+[data-theme="soviet"] .hero.anim .rule { animation: none; }
+[data-theme="soviet"] .reveal { transition: opacity .22s linear, transform .28s cubic-bezier(.85, 0, 1, 1); }
+@media (max-width: 620px) {
+  [data-theme="soviet"] .title { font-size: clamp(1.95rem, 10vw, 4.2rem); }
+  [data-theme="soviet"] .hero { padding-bottom: clamp(48px, 13vw, 84px); }
+  [data-theme="soviet"] .hero::before { width: 104px; right: -40px; top: 12px; }
+  [data-theme="soviet"] .hero::after { height: 104px; width: 112vw; left: -12vw; bottom: 0; }
+  [data-theme="soviet"] .rule { left: -8vw; bottom: 16px; width: 72vw; }
+  [data-theme="soviet"] .picker-frame { width: 100%; }
+  [data-theme="soviet"] .picker-track button { padding: 12px 6px; font-size: 10.5px; letter-spacing: .12em; }
+  [data-theme="soviet"] .picker-track button:nth-child(3n) { border-right: 0; }
+  [data-theme="soviet"] .prompt-card { margin-left: 0; box-shadow: 8px 8px 0 var(--red); }
+}
+@keyframes snap-in {
+  from { opacity: 0; transform: rotate(-5deg) translateX(-26px); }
+  to   { opacity: 1; transform: rotate(-5deg) translateX(0); }
+}
+
 </style>
 </head>
 <body>
@@ -400,7 +630,19 @@ const STYLES = [
     ],
     prompt: "Design a single-page website in the Art Deco style of Paris 1925. Palette: black lacquer, warm ivory, and gold. Typography: tall geometric display capitals with wide letter-spacing for headings, a geometric sans in the Futura manner for body, all-caps small labels. Layout: strictly symmetrical about a vertical axis, a stepped ziggurat crown, a sunburst behind the headline, chevron and fluted-column borders built from CSS/SVG gradients, no photographs. Motion: rules draw outward from the centre, ornaments fade in. Content: a short description of the Art Deco style followed by this prompt, both visible on the page. Navigation: a persistent top pill switching between six styles, restyling with the theme."
   },
-  { id: "soviet",   label: "Soviet",   title: "Soviet Constructivism", era: "VKhUTEMAS · 1920",  ready: false },
+  {
+    id: "soviet",
+    label: "Soviet",
+    title: "Soviet Constructivism",
+    era: "VKhUTEMAS · 1920",
+    ready: true,
+    description: [
+      "Constructivism grew out of the Russian avant-garde after 1917, when a group of artists decided painting had run its course and the real work was posters, book covers, kiosks, textiles, the factory floor. The magazine LEF put it plainly: art should stop being a mirror and become a tool.",
+      "In practice that meant diagonals, because a diagonal is a direction and a direction is an argument. Red, black and the paper of the page, nothing else. Type is set in heavy condensed capitals, pushed off-centre and turned on its axis until it works like a solid block.",
+      "Rodchenko and Lissitzky built photomontages from cut photographs, which is the one part of the style that resists being done in CSS. By 1932, with Socialist Realism declared official, it was over."
+    ],
+    prompt: "Design a single-page website in the Soviet Constructivist style (Lissitzky, Rodchenko, VKhUTEMAS, 1920s). Palette: red, black, off-white paper. Typography: heavy condensed poster sans in all caps for headings, condensed grotesque for body, typewriter monospace for the prompt. Layout: asymmetric and left-aligned, built along a strong diagonal axis rising left to right, large blocks of solid colour, a heavy red band and black bar, a black disc and a red wedge made with CSS, no photographs. Motion: hard wipes, type that snaps into place. Content: a manifesto-style description of the style, then this prompt, both visible. Navigation: a persistent top pill that restyles with the theme."
+  },
   { id: "cassette", label: "Cassette", title: "Cassette Futurism",     era: "Assembly line · 1979", ready: false },
   { id: "aero",     label: "Aero",     title: "Frutiger Aero",         era: "Vista · 2006",     ready: false },
   { id: "nouveau",  label: "Nouveau",  title: "Art Nouveau",           era: "Brussels · 1896",  ready: false },
@@ -492,7 +734,12 @@ function initCopy() {
 }
 
 buildPicker();
-select("deco");
+let start = "deco";
+try {
+  const saved = localStorage.getItem("styleStudy.current");
+  if (saved && STYLES.some((s) => s.id === saved && s.ready)) start = saved;
+} catch (e) {}
+select(start);
 initReveal();
 initCopy();
 </script>
