@@ -8,7 +8,7 @@
 <title>Art Deco · Style Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    STYLE STUDY — shell (shared) + theme tokens
@@ -32,7 +32,7 @@
 
   --font-display: "Poiret One", "Josefin Sans", Georgia, sans-serif;
   --font-label: "Josefin Sans", "Futura", "Century Gothic", sans-serif;
-  --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Jost", "Futura", "Century Gothic", sans-serif;
   --font-type: "Courier Prime", ui-monospace, "Courier New", monospace;
 
   --page-max: 1120px;
@@ -250,9 +250,12 @@ body {
   line-height: 1;
 }
 .desc p {
-  margin: 0 0 1.1em;
-  font-size: clamp(19px, 2vw, 22.5px);
-  line-height: 1.58;
+  margin: 0 0 1.15em;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(17.5px, 1.85vw, 21px);
+  line-height: 1.66;
+  letter-spacing: .002em;
   color: var(--ivory-2);
   text-wrap: pretty;
 }
@@ -395,7 +398,7 @@ const STYLES = [
       "Materials did a lot of the talking — lacquer, ivory, ebony, polished brass, gold leaf. Type runs tall and narrow with a lot of letterspacing, nearly always capitals, and the layout throws everything onto a central axis.",
       "Symmetry is more or less compulsory. Strip the gold away and you still have a style. Strip the geometry and you have wallpaper."
     ],
-    prompt: "Design a single-page website in the Art Deco style of Paris 1925. Palette: black lacquer, warm ivory, and gold. Typography: tall geometric display capitals with wide letter-spacing for headings, a light Didone for body, all-caps small labels. Layout: strictly symmetrical about a vertical axis, a stepped ziggurat crown, a sunburst behind the headline, chevron and fluted-column borders built from CSS/SVG gradients, no photographs. Motion: rules draw outward from the centre, ornaments fade in. Content: a short description of the Art Deco style followed by this prompt, both visible on the page. Navigation: a persistent top pill switching between six styles, restyling with the theme."
+    prompt: "Design a single-page website in the Art Deco style of Paris 1925. Palette: black lacquer, warm ivory, and gold. Typography: tall geometric display capitals with wide letter-spacing for headings, a geometric sans in the Futura manner for body, all-caps small labels. Layout: strictly symmetrical about a vertical axis, a stepped ziggurat crown, a sunburst behind the headline, chevron and fluted-column borders built from CSS/SVG gradients, no photographs. Motion: rules draw outward from the centre, ornaments fade in. Content: a short description of the Art Deco style followed by this prompt, both visible on the page. Navigation: a persistent top pill switching between six styles, restyling with the theme."
   },
   { id: "soviet",   label: "Soviet",   title: "Soviet Constructivism", era: "VKhUTEMAS · 1920",  ready: false },
   { id: "cassette", label: "Cassette", title: "Cassette Futurism",     era: "Assembly line · 1979", ready: false },
