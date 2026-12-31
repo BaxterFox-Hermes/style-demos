@@ -328,6 +328,9 @@ body {
 .colophon a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(243, 233, 214, .2); }
 .colophon a:hover { color: var(--ivory-dim); }
 
+.cyr { display: none; }
+.cyr:empty { display: none !important; }
+
 /* ---------- reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .75s ease, transform .75s cubic-bezier(.2, .7, .2, 1); }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -445,6 +448,18 @@ body {
   -webkit-background-clip: border-box;
   background-clip: border-box;
   padding-left: 0;
+  transform: rotate(-5deg);
+  transform-origin: left center;
+}
+[data-theme="soviet"] .cyr {
+  display: block;
+  margin: 18px 0 0;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2.5vw, 1.85rem);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--red);
   transform: rotate(-5deg);
   transform-origin: left center;
 }
@@ -591,17 +606,18 @@ body {
     </svg>
     <p class="eyebrow" id="era"></p>
     <h1 class="title" id="title"></h1>
+    <p class="cyr" id="cyr" lang="ru"></p>
     <div class="rule" aria-hidden="true"><i></i></div>
   </header>
 
   <article>
     <section class="desc reveal" aria-labelledby="label-style">
-      <h2 id="label-style"><span class="num">I</span> The style</h2>
+      <h2 id="label-style"><span class="num">I</span> <span class="sec" id="sec-style">The style</span></h2>
       <div id="description"></div>
     </section>
 
     <section class="prompt-card reveal" aria-labelledby="label-prompt">
-      <h2 id="label-prompt"><span class="num">II</span> The prompt</h2>
+      <h2 id="label-prompt"><span class="num">II</span> <span class="sec" id="sec-prompt">The prompt</span></h2>
       <pre class="prompt-text" id="prompt"></pre>
       <button class="copy" id="copy" type="button">Copy prompt</button>
     </section>
@@ -634,7 +650,8 @@ const STYLES = [
     id: "soviet",
     label: "Soviet",
     title: "Soviet Constructivism",
-    era: "VKhUTEMAS · 1920",
+    era: "ВХУТЕМАС · 1920",
+    cyr: "Советский конструктивизм",
     ready: true,
     description: [
       "Constructivism grew out of the Russian avant-garde after 1917, when a group of artists decided painting had run its course and the real work was posters, book covers, kiosks, textiles, the factory floor. The magazine LEF put it plainly: art should stop being a mirror and become a tool.",
@@ -682,6 +699,9 @@ function select(id) {
   root.dataset.theme = id;
   $("#era").textContent = s.era;
   $("#title").textContent = s.title;
+  $("#cyr").textContent = s.cyr || "";
+  $("#sec-style").textContent = s.sec1 || "The style";
+  $("#sec-prompt").textContent = s.sec2 || "The prompt";
   $("#description").innerHTML = "";
   for (const para of s.description) {
     const p = document.createElement("p");
