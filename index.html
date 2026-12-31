@@ -8,7 +8,7 @@
 <title>Art Deco · Style Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Anton&family=Oswald:wght@300;400;600&family=Courier+Prime:wght@400;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@500;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Anton&family=Oswald:wght@300;400;600&family=Courier+Prime:wght@400;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@500;600&family=UnifrakturMaguntia&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    STYLE STUDY — shell (shared) + theme tokens
@@ -1135,6 +1135,260 @@ body {
   [data-theme="aero"] .desc, [data-theme="aero"] .prompt-card { border-radius: 20px; }
 }
 
+
+/* ============================================================
+   THEME 5 — ART NOUVEAU
+   Ivory paper, sage / rose / gold, arched frame, drawn lettering.
+   ============================================================ */
+[data-theme="nouveau"] {
+  --ink: #f3eee1;
+  --ink-2: #fbf7ea;
+  --ivory: #2f2b22;
+  --ivory-2: #36322a;
+  --ivory-dim: rgba(47, 43, 34, .62);
+  --gold: #a8823a;
+  --gold-2: #8a6a2c;
+  --gold-deep: #7c5f26;
+  --line: rgba(168, 130, 58, .62);
+  --paper: #fbf7ea;
+  --paper-ink: #2c2820;
+  --sage: #7d9a72;
+  --rose: #c08d8f;
+  --teal: #4d7a72;
+  --font-display: "Tangerine", "Cormorant Garamond", Georgia, serif;
+  --font-label: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-type: "Courier Prime", ui-monospace, monospace;
+}
+[data-theme="nouveau"] body {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(192, 141, 143, .12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(125, 154, 114, .14) 0%, transparent 70%),
+    var(--ink);
+}
+
+/* ---------- picker ---------- */
+[data-theme="nouveau"] .picker {
+  background: rgba(243, 238, 225, .96);
+  border-bottom: 1px solid rgba(168, 130, 58, .35);
+}
+[data-theme="nouveau"] .picker-frame {
+  background: rgba(168, 130, 58, .75);
+  padding: 1px;
+  clip-path: none;
+  border-radius: 999px;
+}
+[data-theme="nouveau"] .picker-track {
+  background: var(--ink-2);
+  border-radius: 999px;
+  clip-path: none;
+  gap: 0;
+}
+[data-theme="nouveau"] .picker-track button {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  border-radius: 999px;
+  padding: 9px 15px;
+}
+[data-theme="nouveau"] .picker-track button[aria-pressed="true"] {
+  background: var(--gold-2);
+  color: #fdfbf4;
+  clip-path: none;
+}
+[data-theme="nouveau"] .picker-track button:disabled { color: rgba(138, 106, 44, .45); }
+
+/* ---------- hero: the arch ---------- */
+[data-theme="nouveau"] .hero {
+  padding: clamp(40px, 7vw, 84px) clamp(14px, 7vw, 80px) clamp(34px, 5vw, 58px);
+}
+[data-theme="nouveau"] .crown {
+  display: block;
+  margin: 0 auto 8px;
+  width: min(230px, 62vw);
+  height: 42px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44'%3E%3Cg fill='none' stroke='%23a8823a' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M120 40 C 120 18 100 8 84 17 C 71 24 77 40 89 35 C 97 32 94 22 86 23'/%3E%3Cpath d='M120 40 C 120 18 140 8 156 17 C 169 24 163 40 151 35 C 143 32 146 22 154 23'/%3E%3Cpath d='M120 40 C 116 33 124 30 120 24'/%3E%3Ccircle cx='120' cy='21' r='2.2' fill='%23c08d8f' stroke='none'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+[data-theme="nouveau"] .crown path { display: none; }
+[data-theme="nouveau"] .sunburst {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  opacity: 1;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(192, 141, 143, .16) 0%, transparent 46%),
+    radial-gradient(circle at 50% 46%, transparent 0 44%, rgba(168, 130, 58, .14) 44.5% 45%, transparent 45.5%);
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: 0;
+}
+[data-theme="nouveau"] .hero::before,
+[data-theme="nouveau"] .hero::after { content: ""; position: absolute; pointer-events: none; }
+[data-theme="nouveau"] .hero::before {
+  inset: 22px 6% 2px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  z-index: -1;
+}
+[data-theme="nouveau"] .hero::after {
+  inset: 34px 8% 12px;
+  border: 1px solid rgba(168, 130, 58, .38);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  z-index: -1;
+}
+[data-theme="nouveau"] .eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: .3em;
+  color: var(--gold-2);
+}
+[data-theme="nouveau"] .title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.02;
+  font-size: clamp(3.1rem, 12.5vw, 8rem);
+  color: #3a3325;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  padding-left: 0;
+}
+[data-theme="nouveau"] .rule { max-width: 260px; gap: 12px; margin-top: 22px; animation: none; }
+[data-theme="nouveau"] .rule::before,
+[data-theme="nouveau"] .rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+[data-theme="nouveau"] .rule::after { background: linear-gradient(270deg, transparent, var(--line)); }
+[data-theme="nouveau"] .rule i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: none;
+  background: var(--rose);
+  box-shadow: 0 0 0 3px rgba(192, 141, 143, .22);
+}
+
+/* ---------- description ---------- */
+[data-theme="nouveau"] .desc {
+  max-width: 660px;
+  margin: clamp(30px, 5vw, 54px) auto 0;
+  text-align: left;
+}
+[data-theme="nouveau"] .desc h2 {
+  justify-content: flex-start;
+  color: var(--gold-2);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .26em;
+  margin-bottom: 22px;
+}
+[data-theme="nouveau"] .num {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--gold-2);
+  padding: 3px 8px 2px;
+  font-family: var(--font-label);
+  font-size: 12px;
+}
+[data-theme="nouveau"] .desc p {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.58;
+  letter-spacing: 0;
+  color: var(--ivory-2);
+  text-align: left;
+}
+[data-theme="nouveau"] .desc p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.1em;
+  line-height: .78;
+  padding: 8px 12px 0 0;
+  color: var(--gold-2);
+}
+
+/* ---------- prompt: arched panel ---------- */
+[data-theme="nouveau"] .prompt-card {
+  max-width: 800px;
+  margin: clamp(40px, 6.5vw, 78px) auto 0;
+  padding: clamp(38px, 5vw, 64px) clamp(22px, 4vw, 54px) clamp(26px, 3.4vw, 40px);
+  background: #fbf7ec;
+  color: var(--paper-ink);
+  border: 1px solid rgba(168, 130, 58, .8);
+  outline: 1px solid rgba(168, 130, 58, .32);
+  outline-offset: 5px;
+  border-radius: clamp(64px, 10vw, 128px) clamp(64px, 10vw, 128px) 10px 10px;
+  box-shadow: 0 20px 44px -28px rgba(80, 60, 20, .55);
+}
+[data-theme="nouveau"] .prompt-card::before,
+[data-theme="nouveau"] .prompt-card::after { display: none; }
+[data-theme="nouveau"] .prompt-card h2 {
+  justify-content: center;
+  color: var(--gold-2);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .26em;
+  margin-bottom: 22px;
+}
+[data-theme="nouveau"] .prompt-card .num {
+  border-color: var(--line);
+  color: var(--gold-2);
+}
+[data-theme="nouveau"] .prompt-text { color: #332e24; }
+[data-theme="nouveau"] .copy {
+  border: 1px solid var(--gold-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold-2);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .2em;
+  padding: 11px 22px;
+}
+[data-theme="nouveau"] .copy:hover { background: var(--gold-2); color: #fdfbf4; }
+[data-theme="nouveau"] .copy[data-done="true"] { background: var(--sage); border-color: var(--sage); color: #fdfbf4; }
+
+/* ---------- colophon + motion ---------- */
+[data-theme="nouveau"] .colophon { color: rgba(47, 43, 34, .5); letter-spacing: .24em; font-weight: 600; }
+[data-theme="nouveau"] .colophon a { border-bottom-color: rgba(47, 43, 34, .22); }
+[data-theme="nouveau"] .hero.anim .title { animation: nou-bloom 1s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes nou-bloom {
+  from { opacity: 0; transform: scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 620px) {
+  [data-theme="nouveau"] .hero { padding-left: 22px; padding-right: 22px; }
+  [data-theme="nouveau"] .hero::before { inset: 6px 2% 4px; }
+  [data-theme="nouveau"] .hero::after { inset: 14px 4% 10px; }
+  [data-theme="nouveau"] .title { font-size: clamp(2.8rem, 15vw, 5rem); }
+  [data-theme="nouveau"] .prompt-card { border-radius: 70px 70px 8px 8px; padding-top: 36px; }
+  [data-theme="nouveau"] .picker-track button { padding: 9px 4px; font-size: 11.5px; letter-spacing: .08em; }
+  [data-theme="nouveau"] .picker-frame { width: 100%; }
+  [data-theme="nouveau"] .picker { padding-inline: 12px; justify-content: stretch; }
+}
+
 </style>
 </head>
 <body>
@@ -1233,7 +1487,19 @@ const STYLES = [
     ],
     prompt: "Design a single-page website in the Frutiger Aero / Y2K style, circa 2004–2008. Palette: aqua, sky blue, leaf green, white, glassy translucent panels. Typography: humanist sans-serif in generous sizes, white display type with a blue drop shadow. Layout: a bright sky-to-water gradient background, rounded glass cards with inner highlights and blur, a glass pill navigation bar, glossy pill buttons, a glossy bar rule with a droplet in the middle, bubbles drifting in CSS. Motion: gentle bobbing, soft fade-ins. Content: an enthusiastic description of the style, then this prompt inside a window-chrome card, both visible. Navigation: a persistent top pill that restyles with the theme."
   },
-  { id: "nouveau",  label: "Nouveau",  title: "Art Nouveau",           era: "Brussels · 1896",  ready: false },
+  {
+    id: "nouveau",
+    label: "Nouveau",
+    title: "Art Nouveau",
+    era: "Brussels · 1896",
+    ready: true,
+    description: [
+      "Art Nouveau was a reaction against what nineteenth-century Europe kept turning out: historicist, heavy, machine-stamped and ugly. From about 1890 it borrowed from Hogarth's lines, Japanese prints and the structure of plants, arguing that a line should behave like a stem — rise, curl, branch, rather than simply end.",
+      "Mucha's posters, Horta's staircases, Guimard's Paris Métro entrances: the ornament sits on the structure and becomes the structure. The palette stays soft and vegetal — sage, dusty rose, old gold, ivory — laid on flat surfaces.",
+      "Lettering is drawn rather than typeset, ascenders trailing into leaves. Best on things you could touch: iron, glass, wood, wallpaper. It goes muddy on a screen fast."
+    ],
+    prompt: "Design a single-page website in the Art Nouveau style (Brussels/Paris, 1896; Mucha, Horta). Palette: ivory paper, sage green, old gold, dusty rose, muted teal. Typography: a decorative flared display face for the title, a literary serif for the body with a gold drop cap opening the copy. Layout: a double arched frame around the title block drawn with CSS borders, a soft rose glow behind it, a rose-and-gold pearl divider, a rounded-top arched prompt panel on ivory paper. Motion: gentle bloom on load. Content: a description of the style in an exhibition-catalogue voice, then this prompt, both visible. Navigation: a persistent top pill that restyles with the theme."
+  },
   { id: "baroque",  label: "Baroque",  title: "Baroque Cathedral",     era: "Rome · 1600",      ready: false }
 ];
 
