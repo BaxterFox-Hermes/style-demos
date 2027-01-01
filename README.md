@@ -1,5 +1,7 @@
 # Style Study
 
+Live: https://baxterfox-hermes.github.io/style-demos/
+
 Six web design demos, one style at a time. Each style is a single HTML page
 whose content is a description of the style plus the prompt that produced it.
 
