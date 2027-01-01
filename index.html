@@ -1389,6 +1389,234 @@ body {
   [data-theme="nouveau"] .picker { padding-inline: 12px; justify-content: stretch; }
 }
 
+
+/* ============================================================
+   THEME 6 — BAROQUE / MAXIMALIST CATHEDRAL
+   Violet-black, oxblood, antique gold. Light from above, gold
+   everywhere, one axis pulling the eye up.
+   ============================================================ */
+[data-theme="baroque"] {
+  --ink: #120b16;
+  --ink-2: #1a1020;
+  --ivory: #efe3c8;
+  --ivory-2: #e9dcc0;
+  --ivory-dim: rgba(239, 227, 200, .6);
+  --gold: #c8a24a;
+  --gold-2: #e0bd6d;
+  --gold-deep: #9c7a2c;
+  --line: rgba(200, 162, 74, .45);
+  --paper: #1d1226;
+  --paper-ink: #efe3c8;
+  --oxblood: #5b1522;
+  --font-display: "UnifrakturMaguntia", "Cinzel", Georgia, serif;
+  --font-label: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-type: "Courier Prime", ui-monospace, monospace;
+}
+[data-theme="baroque"] body {
+  background:
+    radial-gradient(ellipse 70% 46% at 50% -6%, rgba(200, 162, 74, .2) 0%, rgba(91, 21, 34, .12) 42%, transparent 72%),
+    linear-gradient(180deg, #1a0f1f 0%, #120b16 46%, #0d0810 100%);
+}
+
+/* ---------- picker ---------- */
+[data-theme="baroque"] .picker {
+  background: rgba(18, 11, 22, .96);
+  border-bottom: 1px solid rgba(200, 162, 74, .4);
+}
+[data-theme="baroque"] .picker-frame { background: rgba(200, 162, 74, .55); padding: 1px; clip-path: none; }
+[data-theme="baroque"] .picker-track { background: #150d1b; clip-path: none; gap: 0; }
+[data-theme="baroque"] .picker-track button {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: rgba(224, 189, 109, .72);
+  padding: 11px 15px;
+}
+[data-theme="baroque"] .picker-track button:hover { color: var(--gold-2); }
+[data-theme="baroque"] .picker-track button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #d9b662, #a8832f);
+  color: #170e1c;
+  clip-path: none;
+  text-shadow: none;
+}
+[data-theme="baroque"] .picker-track button:disabled { color: rgba(224, 189, 109, .3); }
+
+/* ---------- hero ---------- */
+[data-theme="baroque"] .hero { text-align: center; padding: clamp(44px, 7vw, 92px) 0 clamp(34px, 5vw, 60px); }
+[data-theme="baroque"] .crown { display: none; }
+[data-theme="baroque"] .sunburst {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: -6%;
+  width: 100vw;
+  height: 130%;
+  transform: translateX(-50%);
+  opacity: .5;
+  z-index: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 0%,
+    transparent 0deg 5.2deg,
+    rgba(200, 162, 74, .55) 5.2deg 5.75deg);
+  -webkit-mask-image: radial-gradient(ellipse 62% 88% at 50% 0%, #000 8%, rgba(0, 0, 0, .45) 52%, transparent 84%);
+  mask-image: radial-gradient(ellipse 62% 88% at 50% 0%, #000 8%, rgba(0, 0, 0, .45) 52%, transparent 84%);
+  animation: none;
+}
+[data-theme="baroque"] .eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .34em;
+  color: var(--gold-2);
+}
+[data-theme="baroque"] .title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: .01em;
+  line-height: 1.06;
+  font-size: clamp(2.5rem, 9vw, 6rem);
+  background: linear-gradient(180deg, #f6e3ae 0%, #d9b662 46%, #a8832f 78%, #7d5f20 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-left: 0;
+  filter: drop-shadow(0 4px 14px rgba(200, 162, 74, .3));
+}
+[data-theme="baroque"] .rule { max-width: 420px; gap: 16px; margin-top: 20px; }
+[data-theme="baroque"] .rule::before,
+[data-theme="baroque"] .rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+[data-theme="baroque"] .rule::after { background: linear-gradient(270deg, transparent, var(--line)); }
+[data-theme="baroque"] .rule i {
+  width: auto;
+  height: auto;
+  transform: none;
+  background: none;
+  color: var(--gold-2);
+  font-size: 27px;
+  line-height: 1;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+[data-theme="baroque"] .rule i::before { content: "\2766"; }
+
+/* ---------- description ---------- */
+[data-theme="baroque"] .desc { max-width: 680px; margin: clamp(28px, 4.6vw, 50px) auto 0; }
+[data-theme="baroque"] .desc h2 {
+  color: var(--gold-2);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: .3em;
+  margin-bottom: 22px;
+}
+[data-theme="baroque"] .num {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--gold);
+  padding: 3px 8px 2px;
+  font-family: var(--font-label);
+  font-size: 11px;
+}
+[data-theme="baroque"] .desc p {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(19.5px, 2vw, 22.5px);
+  line-height: 1.56;
+  letter-spacing: 0;
+  color: var(--ivory-2);
+}
+[data-theme="baroque"] .desc p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.3em;
+  line-height: .82;
+  padding: 6px 12px 0 0;
+  color: var(--gold-2);
+}
+
+/* ---------- prompt: oxblood panel ---------- */
+[data-theme="baroque"] .prompt-card {
+  max-width: 820px;
+  margin: clamp(38px, 6vw, 74px) auto 0;
+  padding: clamp(28px, 4.4vw, 50px) clamp(22px, 4.2vw, 54px) clamp(26px, 3.4vw, 40px);
+  background-color: #1c0c16;
+  background-image:
+    linear-gradient(rgba(200, 162, 74, .7), rgba(200, 162, 74, .7)),
+    linear-gradient(rgba(200, 162, 74, .7), rgba(200, 162, 74, .7)),
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(122, 24, 38, .65) 0%, rgba(60, 14, 26, .4) 45%, transparent 72%);
+  background-position: top right, bottom left, center;
+  background-size: 22px 1px, 22px 1px, 100% 100%;
+  background-repeat: no-repeat;
+  color: var(--paper-ink);
+  border: 1px solid rgba(200, 162, 74, .8);
+  outline: 1px solid rgba(200, 162, 74, .3);
+  outline-offset: 5px;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .55), 0 24px 50px -28px rgba(0, 0, 0, .9);
+}
+[data-theme="baroque"] .prompt-card::before,
+[data-theme="baroque"] .prompt-card::after {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(200, 162, 74, .75);
+}
+[data-theme="baroque"] .prompt-card h2 {
+  color: var(--gold-2);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: .3em;
+  margin-bottom: 22px;
+}
+[data-theme="baroque"] .prompt-card .num { border-color: rgba(200, 162, 74, .55); color: var(--gold); }
+[data-theme="baroque"] .prompt-text { color: #dccfae; }
+[data-theme="baroque"] .copy {
+  border: 1px solid rgba(200, 162, 74, .75);
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold-2);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .26em;
+  padding: 12px 22px;
+}
+[data-theme="baroque"] .copy:hover { background: linear-gradient(180deg, #d9b662, #a8832f); color: #170e1c; border-color: #d9b662; }
+[data-theme="baroque"] .copy[data-done="true"] { background: linear-gradient(180deg, #d9b662, #a8832f); color: #170e1c; }
+
+/* ---------- colophon + motion ---------- */
+[data-theme="baroque"] .colophon { color: rgba(224, 189, 109, .5); letter-spacing: .3em; font-weight: 600; }
+[data-theme="baroque"] .colophon a { border-bottom-color: rgba(224, 189, 109, .25); }
+[data-theme="baroque"] .hero.anim .title { animation: bar-glow 1.2s ease-out both, bar-shimmer 9s ease-in-out infinite 1.2s; }
+@keyframes bar-glow {
+  from { opacity: 0; transform: translateY(10px) scale(.99); filter: drop-shadow(0 0 0 rgba(200, 162, 74, 0)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bar-shimmer {
+  0%, 100% { filter: drop-shadow(0 4px 14px rgba(200, 162, 74, .28)); }
+  50% { filter: drop-shadow(0 4px 22px rgba(224, 189, 109, .55)); }
+}
+
+@media (max-width: 620px) {
+  [data-theme="baroque"] .title { font-size: clamp(1.85rem, 10.2vw, 3.6rem); }
+  [data-theme="baroque"] .picker-track button { padding: 10px 4px; font-size: 10.5px; letter-spacing: .12em; }
+  [data-theme="baroque"] .picker-frame { width: 100%; }
+  [data-theme="baroque"] .picker { padding-inline: 12px; justify-content: stretch; }
+  [data-theme="baroque"] .prompt-card { padding-inline: 20px; }
+  [data-theme="baroque"] .prompt-text { font-size: 13px; line-height: 1.65; }
+}
+
 </style>
 </head>
 <body>
@@ -1500,7 +1728,19 @@ const STYLES = [
     ],
     prompt: "Design a single-page website in the Art Nouveau style (Brussels/Paris, 1896; Mucha, Horta). Palette: ivory paper, sage green, old gold, dusty rose, muted teal. Typography: a decorative flared display face for the title, a literary serif for the body with a gold drop cap opening the copy. Layout: a double arched frame around the title block drawn with CSS borders, a soft rose glow behind it, a rose-and-gold pearl divider, a rounded-top arched prompt panel on ivory paper. Motion: gentle bloom on load. Content: a description of the style in an exhibition-catalogue voice, then this prompt, both visible. Navigation: a persistent top pill that restyles with the theme."
   },
-  { id: "baroque",  label: "Baroque",  title: "Baroque Cathedral",     era: "Rome · 1600",      ready: false }
+  {
+    id: "baroque",
+    label: "Baroque",
+    title: "Baroque Cathedral",
+    era: "Rome · 1600",
+    ready: true,
+    description: [
+      "Baroque starts in Rome around 1600, largely as a commission from the Church, and the brief is basically this: make the building feel like a theatre. Bernini's canopy over St Peter's, Borromini's twisting façades, ceilings painted to look like the roof has been removed and heaven sits directly above.",
+      "The mechanics are depth, dramatic contrast and movement — a column that wiggles, a flat wall that curves, gold positioned where the light will hit it.",
+      "Ornament covers everything, but in a hierarchy: scroll, cartouche, cherub, putti, sunburst, all pulling the eye up a central axis. Type is high-contrast, Didone or engraved capitals, sized to feel spoken. It was commissioned to overawe, and it succeeds at exactly that."
+    ],
+    prompt: "Design a single-page website in the Baroque / maximalist cathedral style (Rome, 1600s). Palette: deep violet-black, oxblood, antique gold, ivory. Typography: gold blackletter for the title, engraved Cinzel capitals for labels, a classical serif for body with a blackletter drop cap. Layout: light shafts falling from above, a fleuron divider, a gilded double border with corner marks around an oxblood prompt panel, dense vertical hierarchy on one central axis. Motion: slow gold shimmer on the title. Content: a ceremonial description of the style, then this prompt, both visible. Navigation: a persistent top pill that restyles with the theme."
+  }
 ];
 
 const $ = (sel) => document.querySelector(sel);
