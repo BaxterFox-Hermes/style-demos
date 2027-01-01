@@ -1917,9 +1917,9 @@ body {
     </section>
 
     <section class="prompt-card reveal" aria-labelledby="label-prompt">
-      <h2 id="label-prompt"><span class="num">II</span> <span class="sec" id="sec-prompt">The prompt</span></h2>
+      <h2 id="label-prompt"><span class="num">II</span> <span class="sec" id="sec-prompt">Initial Prompt</span></h2>
       <pre class="prompt-text" id="prompt"></pre>
-      <button class="copy" id="copy" type="button">Copy prompt</button>
+      <button class="copy" id="copy" type="button">Copy initial prompt</button>
     </section>
   </article>
 
@@ -2055,7 +2055,7 @@ function select(id) {
   $("#title").textContent = s.title;
   $("#cyr").textContent = s.cyr || "";
   $("#sec-style").textContent = s.sec1 || "The style";
-  $("#sec-prompt").textContent = s.sec2 || "The prompt";
+  $("#sec-prompt").textContent = s.sec2 || "Initial Prompt";
   $("#description").innerHTML = "";
   for (const para of s.description) {
     const p = document.createElement("p");
@@ -2104,7 +2104,7 @@ function initCopy() {
     }
     btn.textContent = "Copied";
     btn.dataset.done = "true";
-    setTimeout(() => { btn.textContent = "Copy prompt"; delete btn.dataset.done; }, 1600);
+    setTimeout(() => { btn.textContent = "Copy initial prompt"; delete btn.dataset.done; }, 1600);
   });
 }
 
