@@ -8,7 +8,7 @@
 <title>Art Deco · Style Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Stalinist+One&family=Russo+One&family=PT+Sans+Narrow:wght@400;700&family=Courier+Prime:wght@400;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@500;600&family=UnifrakturMaguntia&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Anton&family=Russo+One&family=PT+Sans+Narrow:wght@400;700&family=Big+Shoulders+Text:wght@400;500&family=Courier+Prime:wght@400;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@500;600&family=UnifrakturMaguntia&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    STYLE STUDY — shell (shared) + theme tokens
@@ -365,9 +365,9 @@ body {
   --paper: #f3ecda;
   --paper-ink: #14120f;
   --red: #bf1f25;
-  --font-display: "Stalinist One", "Russo One", Impact, sans-serif;
+  --font-display: "Anton", "Russo One", Impact, sans-serif;
   --font-label: "PT Sans Narrow", "Arial Narrow", sans-serif;
-  --font-body: "PT Sans Narrow", "Arial Narrow", sans-serif;
+  --font-body: "Big Shoulders Text", "PT Sans Narrow", sans-serif;
 }
 
 /* ---------- picker ---------- */
@@ -437,13 +437,13 @@ body {
 [data-theme="soviet"] .title {
   position: relative;
   z-index: 1;
-  max-width: 72%;
+  max-width: 15ch;
   font-family: var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: -.01em;
-  line-height: .95;
-  font-size: clamp(1.65rem, 3.7vw, 3rem);
+  letter-spacing: 0;
+  line-height: .88;
+  font-size: clamp(2.4rem, 8vw, 6rem);
   color: var(--ivory);
   background: none;
   -webkit-background-clip: border-box;
@@ -514,9 +514,9 @@ body {
 [data-theme="soviet"] .desc p {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: clamp(18px, 1.85vw, 21.5px);
-  line-height: 1.48;
-  letter-spacing: .004em;
+  font-size: clamp(19.5px, 2vw, 23.5px);
+  line-height: 1.5;
+  letter-spacing: .006em;
   color: var(--ivory-2);
 }
 
@@ -574,8 +574,8 @@ body {
 [data-theme="soviet"] .hero.anim .rule { animation: none; }
 [data-theme="soviet"] .reveal { transition: opacity .22s linear, transform .28s cubic-bezier(.85, 0, 1, 1); }
 @media (max-width: 620px) {
-  [data-theme="soviet"] .title { font-size: clamp(1.95rem, 10vw, 4.2rem); }
-  [data-theme="soviet"] .hero { padding-bottom: clamp(48px, 13vw, 84px); }
+  [data-theme="soviet"] .title { font-size: clamp(2.1rem, 10.5vw, 4.4rem); }
+  [data-theme="soviet"] .hero { padding-bottom: clamp(96px, 26vw, 124px); }
   [data-theme="soviet"] .hero::before { width: 104px; right: -40px; top: 12px; }
   [data-theme="soviet"] .hero::after { height: 104px; width: 112vw; left: -12vw; bottom: 0; }
   [data-theme="soviet"] .rule { left: -8vw; bottom: 16px; width: 72vw; }
