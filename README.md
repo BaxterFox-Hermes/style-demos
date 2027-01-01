@@ -20,14 +20,19 @@ Everything lives in `index.html`: CSS and JS inline, no build step, no server.
   variables; each theme adds its own `[data-theme="…"]` token block plus
   whatever structural rules it needs. All six share one DOM skeleton
   (`.hero` → `.desc` → `.prompt-card`).
-- Content lives in the `STYLES` array in the script: `title`, `era`,
-  `description` (array of paragraphs), `prompt`, optional `cyr`.
+- Content lives in the `STYLES` array in the script: `title`, `era`
+  (optional `eraLang`), `description` (array of paragraphs), `prompt`,
+  optional `cyr`, and `themeColor` for the browser toolbar.
 - The picker is sticky (top): one row on desktop, a 3×2 grid under 620px. It
   restyles itself per theme, and the last theme used is remembered in
   localStorage.
 - No raster images. Ornament is CSS gradients, clip-path, conic gradients and
   inline SVG / data-URI SVG.
-- Fonts come from Google Fonts; each theme loads only the faces it renders.
+- Fonts come from Google Fonts in one request; the browser only downloads the
+  faces a theme actually renders.
+- Accessibility: real buttons with `aria-pressed`, 44px targets, `:focus-visible`
+  rings tuned per theme, `prefers-reduced-motion` honoured, language tags on
+  Cyrillic text, and a `<noscript>` note.
 
 ## Run
 

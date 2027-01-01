@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0c0b0a">
+<meta name="description" content="Six web design demos, one per style: each page describes the style it is built in and prints the prompt that produced it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0b0a'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Cpath d='M16 12l4 4-4 4-4-4z' fill='%23c9a24a'/%3E%3C/svg%3E">
 <title>Art Deco · Style Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Anton&family=Russo+One&family=PT+Sans+Narrow:wght@400;700&family=Big+Shoulders+Text:wght@400;500&family=Courier+Prime:wght@400;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@500;600&family=UnifrakturMaguntia&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@400&family=Anton&family=Russo+One&family=PT+Sans+Narrow:wght@400;700&family=Big+Shoulders+Text:wght@400;500&family=Courier+Prime:wght@400;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@600&family=UnifrakturMaguntia&family=Tangerine:wght@700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    STYLE STUDY — shell (shared) + theme tokens
@@ -29,6 +31,8 @@
   --line: rgba(201, 162, 74, .42);
   --paper: #f1e6d0;
   --paper-ink: #211b14;
+  --ring: #f0d68f;
+  --ring-ink: #2f2208;
 
   --font-display: "Poiret One", "Josefin Sans", Georgia, sans-serif;
   --font-label: "Josefin Sans", "Futura", "Century Gothic", sans-serif;
@@ -40,7 +44,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; scroll-padding-top: 88px; }
 body {
   margin: 0;
   background: var(--ink);
@@ -49,6 +53,7 @@ body {
   font-size: 20px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
   overflow-x: clip;
 }
 
@@ -98,13 +103,11 @@ body {
   white-space: nowrap;
 }
 .picker-track button:hover { color: var(--ivory); }
-.picker-track button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: -3px; }
+.picker-track button:focus-visible { outline: 2px solid var(--ring); outline-offset: -3px; }
 .picker-track button[aria-pressed="true"] {
   color: var(--ink);
   background: linear-gradient(180deg, var(--gold-2), var(--gold));
 }
-.picker-track button:disabled { cursor: default; color: rgba(243, 233, 214, .48); }
-.picker-track button:disabled:hover { color: var(--ivory-dim); }
 @media (min-width: 620px) {
   .picker-track { grid-template-columns: none; display: flex; }
   .picker-track button[aria-pressed="true"]:first-child {
@@ -173,7 +176,6 @@ body {
   pointer-events: none;
   background: radial-gradient(ellipse 36% 50% at 50% 50%, rgba(12, 11, 10, .95) 0%, rgba(12, 11, 10, .72) 46%, rgba(12, 11, 10, 0) 82%);
 }
-[data-theme="deco"] .crown { display: block; }
 [data-theme="deco"] .crown { display: block; }
 .crown path {
   fill: none;
@@ -255,6 +257,7 @@ body {
   font-weight: 400;
   font-size: clamp(17.5px, 1.85vw, 21px);
   line-height: 1.66;
+  text-wrap: pretty;
   letter-spacing: .002em;
   color: var(--ivory-2);
   text-wrap: pretty;
@@ -312,7 +315,7 @@ body {
   transition: background .2s, color .2s;
 }
 .copy:hover { background: #211b14; color: #ecd9a6; }
-.copy:focus-visible { outline: 2px solid #211b14; outline-offset: 3px; }
+.copy:focus-visible { outline: 2px solid var(--ring-ink, var(--ring)); outline-offset: 3px; }
 .copy[data-done="true"] { background: #211b14; color: #ecd9a6; }
 
 /* ---------- colophon ---------- */
@@ -320,13 +323,14 @@ body {
   margin: clamp(48px, 7vw, 72px) 0 0;
   text-align: center;
   font-family: var(--font-label);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .26em;
   text-transform: uppercase;
   color: rgba(243, 233, 214, .38);
 }
 .colophon a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(243, 233, 214, .2); }
 .colophon a:hover { color: var(--ivory-dim); }
+.colophon a:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 
 .cyr { display: none; }
 .gadget, .gadget2 { display: none; }
@@ -365,6 +369,7 @@ body {
   --paper: #f3ecda;
   --paper-ink: #14120f;
   --red: #bf1f25;
+  --ring: #bf1f25;
   --font-display: "Anton", "Russo One", Impact, sans-serif;
   --font-label: "PT Sans Narrow", "Arial Narrow", sans-serif;
   --font-body: "Big Shoulders Text", "PT Sans Narrow", sans-serif;
@@ -391,8 +396,6 @@ body {
   border-right: 1px solid rgba(20, 18, 15, .22);
 }
 [data-theme="soviet"] .picker-track button[aria-pressed="true"] { background: var(--red); color: #f6efdd; clip-path: none; }
-[data-theme="soviet"] .picker-track button:disabled { color: rgba(20, 18, 15, .42); }
-[data-theme="soviet"] .picker-track button:disabled:hover { color: rgba(20, 18, 15, .42); }
 
 /* ---------- hero ---------- */
 [data-theme="soviet"] .hero {
@@ -609,6 +612,7 @@ body {
   --phosphor: #8ff59a;
   --amber: #ffb44a;
   --warn: #d2452f;
+  --ring: #8ff59a;
   --font-display: "IBM Plex Mono", ui-monospace, monospace;
   --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-body: "IBM Plex Mono", ui-monospace, monospace;
@@ -649,7 +653,6 @@ body {
   clip-path: none;
   box-shadow: 0 0 14px rgba(143, 245, 154, .45), inset 0 1px 0 rgba(255, 255, 255, .5);
 }
-[data-theme="cassette"] .picker-track button:disabled { color: #5c6a55; }
 
 /* ---------- hero: CRT ---------- */
 [data-theme="cassette"] .hero {
@@ -937,6 +940,7 @@ body {
   --line: rgba(255, 255, 255, .8);
   --paper: rgba(255, 255, 255, .72);
   --paper-ink: #0b3550;
+  --ring: #0b4a70;
   --font-display: "Open Sans", "Segoe UI", sans-serif;
   --font-label: "Open Sans", "Segoe UI", sans-serif;
   --font-body: "Open Sans", "Segoe UI", sans-serif;
@@ -991,7 +995,7 @@ body {
   letter-spacing: .04em;
   text-transform: none;
   color: #0e5f88;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 15px;
   border-radius: 999px;
 }
@@ -1002,7 +1006,6 @@ body {
   clip-path: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 3px 8px rgba(10, 80, 130, .32);
 }
-[data-theme="aero"] .picker-track button:disabled { color: rgba(14, 95, 136, .55); }
 
 /* ---------- hero ---------- */
 [data-theme="aero"] .hero {
@@ -1245,7 +1248,10 @@ body {
 @keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-16px); } }
 
 @media (max-width: 620px) {
-  [data-theme="aero"] .picker-frame { border-radius: 22px; }
+  [data-theme="aero"] .picker-track { display: grid; grid-template-columns: repeat(3, 1fr); }
+  [data-theme="aero"] .picker { padding-inline: 12px; justify-content: stretch; }
+  [data-theme="aero"] .picker-track button { min-height: 44px; }
+  [data-theme="aero"] .picker-frame { width: 100%; border-radius: 22px; }
   [data-theme="aero"] .picker-track { border-radius: 20px; }
   [data-theme="aero"] .picker-track button { border-radius: 14px; padding: 8px 6px; font-size: 11.5px; letter-spacing: .02em; }
   [data-theme="aero"] .title { font-size: clamp(2rem, 10.5vw, 3.4rem); }
@@ -1273,6 +1279,7 @@ body {
   --sage: #7d9a72;
   --rose: #c08d8f;
   --teal: #4d7a72;
+  --ring: #8a6a2c;
   --font-display: "Tangerine", "Cormorant Garamond", Georgia, serif;
   --font-label: "Cormorant Garamond", Georgia, serif;
   --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -1318,7 +1325,6 @@ body {
   color: #fdfbf4;
   clip-path: none;
 }
-[data-theme="nouveau"] .picker-track button:disabled { color: rgba(138, 106, 44, .45); }
 
 /* ---------- hero: the arch ---------- */
 [data-theme="nouveau"] .hero {
@@ -1565,6 +1571,7 @@ body {
   --paper: #1d1226;
   --paper-ink: #efe3c8;
   --oxblood: #5b1522;
+  --ring: #e0bd6d;
   --font-display: "UnifrakturMaguntia", "Cinzel", Georgia, serif;
   --font-label: "Cinzel", "Cormorant Garamond", Georgia, serif;
   --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -1598,7 +1605,6 @@ body {
   clip-path: none;
   text-shadow: none;
 }
-[data-theme="baroque"] .picker-track button:disabled { color: rgba(224, 189, 109, .3); }
 
 /* ---------- hero ---------- */
 [data-theme="baroque"] .hero { text-align: center; padding: clamp(44px, 7vw, 92px) 0 clamp(34px, 5vw, 60px); }
@@ -1784,6 +1790,8 @@ body {
   </div>
 </nav>
 
+<noscript><p style="max-width:40ch;margin:24px auto;padding:0 20px;font:16px/1.5 system-ui,sans-serif;color:#f3e9d6">This study is rendered by JavaScript. Enable it to read the six styles and their prompts.</p></noscript>
+
 <main class="page">
   <header class="hero anim">
     <div class="sunburst" aria-hidden="true"></div>
@@ -1896,6 +1904,7 @@ body {
 const STYLES = [
   {
     id: "deco",
+    themeColor: "#0c0b0a",
     label: "Deco",
     title: "Art Deco",
     era: "Paris · 1925",
@@ -1909,9 +1918,11 @@ const STYLES = [
   },
   {
     id: "soviet",
+    themeColor: "#e8e0cc",
     label: "Soviet",
     title: "Soviet Constructivism",
     era: "ВХУТЕМАС · 1920",
+    eraLang: "ru",
     cyr: "Советский конструктивизм",
     ready: true,
     description: [
@@ -1923,6 +1934,7 @@ const STYLES = [
   },
   {
     id: "cassette",
+    themeColor: "#c8c1ac",
     label: "Cassette",
     title: "Cassette Futurism",
     era: "Service manual · 1979",
@@ -1936,6 +1948,7 @@ const STYLES = [
   },
   {
     id: "aero",
+    themeColor: "#58bcf6",
     label: "Aero",
     title: "Frutiger Aero",
     era: "Vista · 2006",
@@ -1949,6 +1962,7 @@ const STYLES = [
   },
   {
     id: "nouveau",
+    themeColor: "#f3eee1",
     label: "Nouveau",
     title: "Art Nouveau",
     era: "Brussels · 1896",
@@ -1962,6 +1976,7 @@ const STYLES = [
   },
   {
     id: "baroque",
+    themeColor: "#120b16",
     label: "Baroque",
     title: "Baroque Cathedral",
     era: "Rome · 1600",
@@ -1977,7 +1992,6 @@ const STYLES = [
 
 const $ = (sel) => document.querySelector(sel);
 const root = document.documentElement;
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function buildPicker() {
   const track = $("#picker");
@@ -2019,6 +2033,9 @@ function select(id) {
   }
   $("#prompt").textContent = s.prompt;
   document.title = s.title + " · Style Study";
+  $("#era").lang = s.eraLang || "";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta && s.themeColor) meta.content = s.themeColor;
 
   for (const b of $("#picker").children) {
     b.setAttribute("aria-pressed", String(b.dataset.id === id));
@@ -2040,24 +2057,20 @@ function select(id) {
   hero.classList.add("anim");
 }
 
-function initReveal() {
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => {
-    if (el.classList.contains("in")) return;
-    io.observe(el);
-  });
-}
-
 function initCopy() {
   const btn = $("#copy");
   btn.addEventListener("click", async () => {
     const text = $("#prompt").textContent;
-    try { await navigator.clipboard.writeText(text); }
-    catch (e) { /* clipboard unavailable: still give feedback */ }
+      try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      // fallback for contexts where the async clipboard API is blocked
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e2) {}
+      ta.remove();
+    }
     btn.textContent = "Copied";
     btn.dataset.done = "true";
     setTimeout(() => { btn.textContent = "Copy prompt"; delete btn.dataset.done; }, 1600);
@@ -2071,7 +2084,6 @@ try {
   if (saved && STYLES.some((s) => s.id === saved && s.ready)) start = saved;
 } catch (e) {}
 select(start);
-initReveal();
 initCopy();
 </script>
 </body>
