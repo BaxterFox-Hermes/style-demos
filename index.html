@@ -220,7 +220,7 @@ body {
   align-items: center;
   gap: 14px;
   margin: 24px auto 0;
-  max-width: 440px;
+  max-width: var(--rule-max, 440px);
 }
 .hero.anim .rule { animation: expand 1s cubic-bezier(.2, .7, .2, 1) .15s both; }
 .rule::before, .rule::after { content: ""; flex: 1; height: 1px; }
@@ -338,6 +338,21 @@ body {
 .colophon a:hover { color: var(--ivory-dim); }
 .colophon a:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 
+/* ---------- study credit (top of every theme) ---------- */
+.credit {
+  margin: clamp(14px, 2.2vw, 22px) 0 0;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: clamp(10.5px, 1.2vw, 12px);
+  letter-spacing: .06em;
+  line-height: 1.5;
+  text-wrap: balance;
+  text-align: center;
+  color: var(--ivory-dim);
+}
+.credit b { font-weight: 700; color: var(--ivory); }
+[data-theme="soviet"] .credit { text-align: left; }
+
 .cyr { display: none; }
 .gadget, .gadget2 { display: none; }
 .cyr:empty { display: none !important; }
@@ -350,7 +365,7 @@ body {
 /* ---------- motion ---------- */
 @keyframes rays-in { from { opacity: 0; transform: translateX(-50%) translateY(18px); } to { opacity: .46; transform: translateX(-50%) translateY(0); } }
 @keyframes title-in { from { opacity: 0; transform: translateY(16px); letter-spacing: .24em; } to { opacity: 1; transform: none; letter-spacing: .14em; } }
-@keyframes expand { from { max-width: 0; opacity: 0; } to { max-width: 440px; opacity: 1; } }
+@keyframes expand { from { clip-path: inset(0 50% 0 50%); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 @keyframes draw { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -935,6 +950,7 @@ body {
    Sky gradient, glass cards, glossy pills, bubbles.
    ============================================================ */
 [data-theme="aero"] {
+  background-color: #e8f8ff;
   --ink: #a9e2ff;
   --ink-2: #eaf9ff;
   --ivory: #0b3550;
@@ -953,12 +969,14 @@ body {
   --font-type: "Open Sans", "Segoe UI", sans-serif;
 }
 [data-theme="aero"] body {
-  background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, .55) 0%, transparent 60%),
+  background-color: #e8f8ff;
+  background-image:
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255, 255, 255, .55) 0%, transparent 60%),
     linear-gradient(180deg, #2f9fe8 0%, #5fc0f7 18%, #9adcfd 44%, #cdefff 70%, #effbff 100%);
-  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 100%;
 }
-[data-theme="aero"] .page { padding-bottom: clamp(190px, 23vw, 300px); }
+[data-theme="aero"] .page { padding-bottom: calc(clamp(190px, 23vw, 300px) + env(safe-area-inset-bottom)); }
 [data-theme="aero"] .page::after {
   content: "";
   position: absolute;
@@ -1104,7 +1122,7 @@ body {
   padding-left: 0;
   filter: drop-shadow(0 4px 5px rgba(6, 60, 110, .6));
 }
-[data-theme="aero"] .rule { max-width: 320px; gap: 12px; margin-top: 26px; }
+[data-theme="aero"] .rule { --rule-max: 320px; max-width: var(--rule-max); gap: 12px; margin-top: 26px; }
 [data-theme="aero"] .rule::before,
 [data-theme="aero"] .rule::after {
   content: "";
@@ -1400,7 +1418,8 @@ body {
   background-clip: border-box;
   padding-left: 0;
 }
-[data-theme="nouveau"] .rule { max-width: 260px; gap: 12px; margin-top: 22px; animation: none; }
+[data-theme="nouveau"] .rule { --rule-max: 260px; max-width: var(--rule-max); gap: 12px; margin-top: 22px; animation: none; }
+[data-theme="nouveau"] .hero.anim .rule { animation: none; }
 [data-theme="nouveau"] .rule::before,
 [data-theme="nouveau"] .rule::after {
   content: "";
@@ -1498,7 +1517,7 @@ body {
 [data-theme="nouveau"] .prompt-card {
   max-width: 800px;
   margin: clamp(40px, 6.5vw, 78px) auto 0;
-  padding: clamp(38px, 5vw, 64px) clamp(22px, 4vw, 54px) clamp(26px, 3.4vw, 40px);
+  padding: clamp(54px, 5vw, 66px) clamp(22px, 4vw, 54px) clamp(26px, 3.4vw, 40px);
   background: #fbf7ec;
   color: var(--paper-ink);
   border: 1px solid rgba(168, 130, 58, .8);
@@ -1509,6 +1528,7 @@ body {
 }
 
 [data-theme="nouveau"] .prompt-card h2 {
+  position: relative;
   justify-content: center;
   color: var(--gold-2);
   font-family: var(--font-label);
@@ -1516,6 +1536,13 @@ body {
   font-size: 13px;
   letter-spacing: .26em;
   margin-bottom: 22px;
+}
+/* keep the words optically centred on the panel; pin the numeral to the text column */
+[data-theme="nouveau"] .prompt-card h2 .num {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
 }
 [data-theme="nouveau"] .prompt-card .num {
   border-color: var(--line);
@@ -1550,7 +1577,7 @@ body {
   [data-theme="nouveau"] .hero::before { inset: 6px 2% 4px; }
   [data-theme="nouveau"] .hero::after { inset: 14px 4% 10px; }
   [data-theme="nouveau"] .title { font-size: clamp(2.8rem, 15vw, 5rem); }
-  [data-theme="nouveau"] .prompt-card { border-radius: 70px 70px 8px 8px; padding-top: 36px; }
+  [data-theme="nouveau"] .prompt-card { border-radius: 70px 70px 8px 8px; padding-top: 56px; padding-bottom: 58px; }
   [data-theme="nouveau"] .picker-track button { padding: 9px 4px; font-size: 11.5px; letter-spacing: .08em; }
   [data-theme="nouveau"] .picker-frame { width: 100%; }
   [data-theme="nouveau"] .picker { padding-inline: 12px; justify-content: stretch; }
@@ -1654,7 +1681,7 @@ body {
   padding-left: 0;
   filter: drop-shadow(0 4px 14px rgba(200, 162, 74, .3));
 }
-[data-theme="baroque"] .rule { max-width: 420px; gap: 16px; margin-top: 20px; }
+[data-theme="baroque"] .rule { --rule-max: 420px; max-width: var(--rule-max); gap: 16px; margin-top: 20px; }
 [data-theme="baroque"] .rule::before,
 [data-theme="baroque"] .rule::after {
   content: "";
@@ -1795,6 +1822,8 @@ body {
 <noscript><p style="max-width:40ch;margin:24px auto;padding:0 20px;font:16px/1.5 system-ui,sans-serif;color:#f3e9d6">This study is rendered by JavaScript. Enable it to read the six styles and their prompts.</p></noscript>
 
 <main class="page">
+  <p class="credit">Style study · created with <b>DeepSeek v4.1 flash 1214</b></p>
+
   <header class="hero anim">
     <div class="sunburst" aria-hidden="true"></div>
 
