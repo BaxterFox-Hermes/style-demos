@@ -8,7 +8,7 @@
 <title>Art Deco · Style Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Anton&family=Oswald:wght@300;400;600&family=Courier+Prime:wght@400;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@500;600&family=UnifrakturMaguntia&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400;500&family=Stalinist+One&family=Russo+One&family=PT+Sans+Narrow:wght@400;700&family=Courier+Prime:wght@400;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@500;600&family=UnifrakturMaguntia&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    STYLE STUDY — shell (shared) + theme tokens
@@ -364,9 +364,9 @@ body {
   --paper: #f3ecda;
   --paper-ink: #14120f;
   --red: #bf1f25;
-  --font-display: "Anton", "Oswald", Impact, sans-serif;
-  --font-label: "Oswald", "Arial Narrow", sans-serif;
-  --font-body: "Oswald", "Arial Narrow", sans-serif;
+  --font-display: "Stalinist One", "Russo One", Impact, sans-serif;
+  --font-label: "PT Sans Narrow", "Arial Narrow", sans-serif;
+  --font-body: "PT Sans Narrow", "Arial Narrow", sans-serif;
 }
 
 /* ---------- picker ---------- */
@@ -382,8 +382,8 @@ body {
 [data-theme="soviet"] .picker-track { background: none; padding: 0; gap: 0; clip-path: none; }
 [data-theme="soviet"] .picker-track button {
   font-family: var(--font-label);
-  font-weight: 600;
-  font-size: 11px;
+  font-weight: 700;
+  font-size: 12px;
   letter-spacing: .17em;
   padding: 12px 15px;
   color: var(--ivory);
@@ -406,7 +406,7 @@ body {
   z-index: -1;
   right: clamp(-70px, -3vw, -10px);
   top: 22px;
-  width: clamp(160px, 23vw, 290px);
+  width: clamp(150px, 20vw, 250px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--ivory);
@@ -428,21 +428,21 @@ body {
   background: var(--red);
   color: #f6efdd;
   font-family: var(--font-label);
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: .24em;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .2em;
   transform: rotate(-1.4deg);
 }
 [data-theme="soviet"] .title {
   position: relative;
   z-index: 1;
-  max-width: 15ch;
+  max-width: 72%;
   font-family: var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0;
-  line-height: .88;
-  font-size: clamp(2.5rem, 8.4vw, 6.3rem);
+  letter-spacing: -.01em;
+  line-height: .95;
+  font-size: clamp(1.65rem, 3.7vw, 3rem);
   color: var(--ivory);
   background: none;
   -webkit-background-clip: border-box;
@@ -453,11 +453,11 @@ body {
 }
 [data-theme="soviet"] .cyr {
   display: block;
-  margin: 18px 0 0;
-  font-family: "Oswald", "Arial Narrow", sans-serif;
-  font-weight: 600;
-  font-size: clamp(1.05rem, 2.5vw, 1.85rem);
-  letter-spacing: .09em;
+  margin: 20px 0 0;
+  font-family: "Russo One", "PT Sans Narrow", sans-serif;
+  font-weight: 400;
+  font-size: clamp(.95rem, 2.1vw, 1.55rem);
+  letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--red);
   transform: rotate(-5deg);
@@ -495,8 +495,8 @@ body {
   gap: 10px;
   margin: 0 0 18px;
   font-family: var(--font-label);
-  font-weight: 600;
-  font-size: 12px;
+  font-weight: 700;
+  font-size: 13px;
   letter-spacing: .22em;
   color: var(--ivory);
 }
@@ -512,9 +512,9 @@ body {
 }
 [data-theme="soviet"] .desc p {
   font-family: var(--font-body);
-  font-weight: 300;
-  font-size: clamp(18px, 1.9vw, 22px);
-  line-height: 1.5;
+  font-weight: 400;
+  font-size: clamp(18px, 1.85vw, 21.5px);
+  line-height: 1.48;
   letter-spacing: .004em;
   color: var(--ivory-2);
 }
